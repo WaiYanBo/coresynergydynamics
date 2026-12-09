@@ -240,6 +240,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(7.5rem + env(safe-area-inset-top, 0px));
   font-size: 16px;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,6 +257,7 @@ body {
   color: var(--text-body);
   background-color: var(--bg-page);
   overflow-wrap: break-word;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -857,6 +859,7 @@ a {
 /* Allow hero & page banners to bleed under the camouflaged header at y=0 */
 .page-main {
   padding-block-start: 0;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -1021,6 +1024,8 @@ a {
 
 .std-pill {
   padding: 0.42rem 0.85rem;
+  min-block-size: 36px;
+  min-inline-size: 0;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-elevated);
@@ -1413,8 +1418,266 @@ a {
 
 /* ==========================================================================
    Training Catalogue (2026 Edition — 133 Courses Across 7 Categories)
-   Bold Obsidian-Purple Command Center, 8-Card Category Bento & Dual View Explorer
+   Clean, Compact & Effortless Search + Category Tab Toolbar
    ========================================================================== */
+
+.catalog-toolbar {
+  container: catalogtoolbar / inline-size;
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  margin-block-end: 1.75rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.catalog-toolbar .catalog-search-input-wrap {
+  flex: 1 1 280px;
+  min-inline-size: 0;
+}
+
+.catalog-toolbar .catalog-search-input-wrap input[type="search"] {
+  padding-inline: 2.55rem 2.35rem;
+  min-block-size: 44px;
+  font-size: 0.92rem;
+  border-radius: 10px;
+}
+
+.catalog-toolbar .catalog-search-icon {
+  color: var(--accent-primary);
+}
+
+.catalog-toolbar .catalog-search-clear {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.catalog-toolbar .catalog-search-clear:hover {
+  background: var(--brand-purple-dark);
+  color: #ffffff;
+}
+
+.catalog-toolbar-selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.catalog-select-wrap {
+  min-inline-size: 0;
+  flex: 1 1 165px;
+}
+
+.catalog-toolbar select {
+  min-block-size: 44px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* Clean 1-Row Category Tabs */
+.catalog-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.catalog-cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.45rem 0.85rem;
+  min-block-size: 36px;
+  min-inline-size: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.catalog-cat-tab:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.catalog-cat-tab.is-active,
+.catalog-cat-tab[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--brand-purple-dark), var(--brand-purple-light));
+  border-color: var(--brand-purple-dark);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(116, 61, 132, 0.55);
+}
+
+.catalog-tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.08rem 0.44rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--badge-bg);
+  color: var(--accent-primary);
+}
+
+.catalog-cat-tab.is-active .catalog-tab-count,
+.catalog-subcat-pill.is-active .catalog-tab-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Contextual Sub-Topic Row (Only appears when a single category with multiple sub-topics is active) */
+.catalog-subcat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.catalog-subcat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.catalog-subcat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.72rem;
+  min-block-size: 32px;
+  min-inline-size: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.catalog-subcat-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.catalog-subcat-pill.is-active {
+  background-color: var(--brand-purple-dark);
+  border-color: var(--brand-purple-dark);
+  color: #ffffff;
+}
+
+/* Compact Summary & View Toggle Row */
+.catalog-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.catalog-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+.catalog-clear-link {
+  padding: 0.2rem 0.65rem;
+  min-block-size: 28px;
+  min-inline-size: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--badge-bg);
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.catalog-clear-link:hover {
+  background-color: var(--brand-purple-dark);
+  border-color: var(--brand-purple-dark);
+  color: #ffffff;
+}
+
+.catalog-toolbar .catalog-view-switch {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  min-block-size: 36px;
+  padding: 2px;
+}
+
+.catalog-toolbar .catalog-view-btn {
+  color: var(--text-muted);
+  padding: 0.28rem 0.7rem;
+  min-block-size: 30px;
+  font-size: 0.8rem;
+}
+
+.catalog-toolbar .catalog-view-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--brand-purple-dark), var(--brand-purple-light));
+  color: #ffffff;
+}
+
+@container catalogtoolbar (inline-size <= 640px) {
+  .catalog-toolbar-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .catalog-toolbar-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .catalog-cat-tabs,
+  .catalog-subcat-bar .catalog-subcat-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-block: 2px 4px;
+    inline-size: 100%;
+  }
+  .catalog-cat-tabs::-webkit-scrollbar,
+  .catalog-subcat-bar .catalog-subcat-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .catalog-cat-tab,
+  .catalog-subcat-pill {
+    flex-shrink: 0;
+  }
+}
 
 .catalog-command-shell {
   container: catalogcommand / inline-size;
@@ -1487,7 +1750,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   color: #cbc5d6;
-  white-space: nowrap;
+  line-height: 1.25;
 }
 
 .catalog-kpi-accent {
@@ -1805,6 +2068,7 @@ a {
   gap: 0.4rem;
   padding: 0.34rem 0.72rem;
   min-block-size: 34px;
+  min-inline-size: 0;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
@@ -2007,6 +2271,8 @@ a {
   gap: 0.38rem;
   padding: 0.26rem 0.68rem;
   min-block-size: 30px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.1);
@@ -2014,6 +2280,7 @@ a {
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
+  text-align: start;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
@@ -2231,7 +2498,7 @@ a {
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 700;
-  white-space: nowrap;
+  max-inline-size: 100%;
   border: 1px solid transparent;
 }
 
@@ -2347,6 +2614,8 @@ a {
   gap: 0.38rem;
   padding: 0.24rem 0.6rem;
   min-block-size: 28px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
@@ -2408,15 +2677,17 @@ a {
 .catalog-card-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  padding: 0.36rem 0.8rem;
+  padding: 0.38rem 0.82rem;
   min-block-size: 32px;
+  max-inline-size: 100%;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--brand-purple-dark), var(--brand-purple-light));
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 700;
-  white-space: nowrap;
+  text-align: center;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
@@ -2511,7 +2782,7 @@ mark.catalog-highlight {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .catalog-search-sort-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .catalog-search-field {
     grid-column: 1 / -1;
@@ -2523,9 +2794,42 @@ mark.catalog-highlight {
 }
 
 @container catalogcommand (inline-size <= 560px) {
-  .catalog-bento-grid,
+  .catalog-command-shell {
+    padding: 1.05rem;
+    border-radius: 18px;
+    gap: 1.05rem;
+  }
+  .catalog-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .catalog-bento-card {
+    padding: 0.72rem 0.75rem;
+    gap: 0.32rem;
+    border-radius: 12px;
+  }
+  .catalog-bento-icon {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+  .catalog-bento-code {
+    display: none;
+  }
+  .catalog-bento-title {
+    font-size: 0.85rem;
+  }
+  .catalog-bento-sub {
+    display: none;
+  }
+  .catalog-bento-meta {
+    font-size: 0.66rem;
+  }
+  .catalog-control-bar {
+    padding: 0.85rem;
+    gap: 0.8rem;
+  }
   .catalog-search-sort-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .catalog-view-switch {
     inline-size: 100%;
@@ -2537,15 +2841,64 @@ mark.catalog-highlight {
   .catalog-strip-label {
     inline-size: 100%;
   }
+  /* Horizontal swipeable chip rail on phones so 19 sub-tracks don't create a 700px vertical wall */
+  .catalog-duration-pills,
+  .catalog-subcat-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-block: 2px 6px;
+    inline-size: 100%;
+  }
+  .catalog-duration-pills::-webkit-scrollbar,
+  .catalog-subcat-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .catalog-chip,
+  .catalog-subcat-chip {
+    flex-shrink: 0;
+  }
+  .catalog-status-right,
+  .catalog-status-right .catalog-card-cta {
+    inline-size: 100%;
+  }
 }
 
 @container catalogblock (inline-size <= 880px) {
   .catalog-index-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.55rem;
   }
   .catalog-index-cta-col .btn {
+    flex: 1 1 130px;
+  }
+}
+
+@container catalogblock (inline-size <= 540px) {
+  .catalog-category-watermark {
+    font-size: 3.5rem;
+    inset-block-end: auto;
+    inset-block-start: 0.35rem;
+    inset-inline-end: 0.85rem;
+    opacity: 0.5;
+  }
+  .catalog-showcase-actions {
     inline-size: 100%;
+  }
+  .catalog-showcase-actions .btn {
+    flex: 1 1 140px;
+  }
+  .catalog-modern-card {
+    padding: 1rem;
+  }
+  .catalog-card-actions {
+    inline-size: 100%;
+  }
+  .catalog-card-bulletin-link,
+  .catalog-card-cta {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 
@@ -2876,12 +3229,22 @@ mark.catalog-highlight {
   }
 
   .calendar-table td {
-    padding: 0.72rem 1.15rem;
+    padding: 0.72rem 1rem;
     border-block-end: 1px solid var(--border-subtle);
     display: flex;
+    flex-wrap: wrap;
     align-items: safe center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.35rem 0.75rem;
+    white-space: normal;
+  }
+
+  .calendar-table .badge,
+  .calendar-table .btn,
+  .calendar-date-main,
+  .calendar-date-loc,
+  .calendar-dur-days,
+  .calendar-dur-hours {
     white-space: normal;
   }
 
@@ -2965,6 +3328,8 @@ mark.catalog-highlight {
 
 .filter-pill {
   padding: 0.45rem 0.9rem;
+  min-block-size: 36px;
+  min-inline-size: 0;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-elevated);
@@ -3279,18 +3644,18 @@ mark.catalog-highlight {
 
 .team-member-name {
   display: block;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0.03em;
+  line-height: 1.18;
 }
 
 .team-member-role {
   display: block;
   font-size: 0.78rem;
   font-weight: 500;
-  color: #b8b3c4;
+  color: #cfc6dc;
   line-height: 1.3;
 }
 
@@ -3314,13 +3679,110 @@ mark.catalog-highlight {
   object-fit: contain;
   object-position: center bottom;
   display: block;
-  transition: transform 280ms ease-out;
+  transition: transform 280ms ease-out, filter 280ms ease-out;
 }
 
-.team-portrait-img[src$=".jpg"] {
+/* Bold Full-Bleed Editorial Photo Cards (Original Real Photos for CEO & CFO):
+   Clean full-bleed photo with subtle royal-purple editorial color grade & bold bottom-anchored title scrim */
+.team-member-card.is-photo-card {
+  border-color: rgba(174, 108, 192, 0.32);
+  box-shadow: 0 14px 36px -14px rgba(98, 43, 114, 0.48);
+}
+
+.team-member-card.is-photo-card .team-card-visual {
+  background: #14121b;
+  padding: 1.1rem 1.15rem 1.15rem;
+  justify-content: flex-end;
+}
+
+.team-member-card.is-photo-card .team-card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(16, 15, 21, 0.08) 0%,
+      rgba(16, 15, 21, 0) 40%,
+      rgba(28, 14, 38, 0.58) 70%,
+      rgba(15, 11, 22, 0.96) 100%
+    ),
+    radial-gradient(ellipse 90% 35% at 50% 100%, rgba(162, 90, 182, 0.34), transparent 75%);
+}
+
+.team-member-card.is-photo-card .team-portrait-stage {
+  inset: 0;
+  block-size: 100%;
+}
+
+.team-member-card.is-photo-card .team-portrait-img {
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+  filter: contrast(1.06) saturate(1.04);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.team-member-card.is-photo-card:is(:hover, :focus-within, .is-expanded) .team-portrait-img {
+  transform: scale(1.045);
+  transform-origin: center center;
+}
+
+.team-member-card.is-photo-card .team-card-meta {
+  gap: 0.35rem;
+}
+
+.team-exec-pill {
+  display: inline-flex;
+  align-items: center;
+  inline-size: fit-content;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #622b72, #a25ab6);
+  border: 1px solid rgba(240, 214, 249, 0.42);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  box-shadow: 0 6px 16px -4px rgba(98, 43, 114, 0.75);
+}
+
+.team-member-card.is-photo-card .team-member-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+:where(.team-member-card.is-photo-card).is-expanded {
+  grid-template-columns: minmax(290px, 390px) minmax(0, 1fr);
+}
+
+/* Dark-Studio Opaque Portrait (BDM) */
+.team-member-card.is-editorial .team-card-visual {
+  background:
+    radial-gradient(
+      76% 54% at 50% 82%,
+      rgba(138, 66, 162, 0.45) 0%,
+      rgba(72, 29, 90, 0.25) 55%,
+      transparent 82%
+    ),
+    linear-gradient(180deg, #0a0a10 0%, #0a0a10 42%, #190e22 100%);
+}
+
+.team-member-card.is-editorial .team-portrait-stage {
+  block-size: 82%;
+}
+
+.team-member-card.is-editorial .team-portrait-img {
+  object-fit: cover;
+  object-position: center 14%;
+  filter: contrast(1.04) saturate(1.06);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
 }
 
 .team-member-card:is(:hover, :focus-within, .is-expanded) .team-portrait-img {
@@ -3510,39 +3972,50 @@ mark.catalog-highlight {
 }
 
 /* Standard Phones & Folded Cover Displays (iPhone, Honor Magic V6 Cover Screen 360px–640px):
-   - Default (5 cards): 2-column grid (span 30 each; 5th card spans 1 / -1) so users see the team at a glance without excessive vertical scrolling.
+   - Default (5 cards): 2-column grid (span 30 each; 5th card centered at exact same 50% width: 16 / span 30) so all 5 portraits match scale!
    - Expanded (1 expanded + 4 remaining): Clicked card spreads across the full row (1 / -1) with stacked portrait + bio, while the remaining 4 cards animate into a symmetrical 2x2 grid (span 30 each) below! */
 @media (max-width: 640px) {
+  .team-stage-shell {
+    padding: 1.25rem 0.95rem 1.35rem;
+    border-radius: 18px;
+    gap: 1.25rem;
+  }
   .team-cards-grid {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .team-cards-grid:not(.has-expanded-member) .team-member-card {
     grid-column: span 30;
   }
   .team-cards-grid:not(.has-expanded-member) .team-member-card:last-child {
-    grid-column: 1 / -1;
+    grid-column: 16 / span 30;
   }
   .team-cards-grid.has-expanded-member .team-member-card:not(.is-expanded) {
     grid-column: span 30;
   }
   .team-card-visual {
-    min-block-size: 16.75rem;
-    padding: 0.95rem 0.9rem 0;
+    min-block-size: 15.75rem;
+    padding: 0.85rem 0.8rem 0;
   }
   .team-member-name {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
   }
   .team-member-role {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
   }
   .team-member-card.is-expanded {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .team-member-card.is-expanded .team-card-visual {
-    min-block-size: 19.5rem;
+    min-block-size: 18.5rem;
     border-inline-end: 0;
     border-block-end: 1px solid rgba(174, 108, 192, 0.22);
+  }
+  .team-card-details {
+    padding: 1.15rem;
+  }
+  .team-details-header {
+    flex-wrap: wrap;
   }
   .team-spotlight-actions .btn {
     flex: 1 1 100%;
@@ -3551,35 +4024,38 @@ mark.catalog-highlight {
 
 @container teamstage (inline-size <= 580px) {
   .team-cards-grid {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .team-cards-grid:not(.has-expanded-member) .team-member-card {
     grid-column: span 30;
   }
   .team-cards-grid:not(.has-expanded-member) .team-member-card:last-child {
-    grid-column: 1 / -1;
+    grid-column: 16 / span 30;
   }
   .team-cards-grid.has-expanded-member .team-member-card:not(.is-expanded) {
     grid-column: span 30;
   }
   .team-card-visual {
-    min-block-size: 16.75rem;
-    padding: 0.95rem 0.9rem 0;
+    min-block-size: 15.75rem;
+    padding: 0.85rem 0.8rem 0;
   }
   .team-member-name {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
   }
   .team-member-role {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
   }
   .team-member-card.is-expanded {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .team-member-card.is-expanded .team-card-visual {
-    min-block-size: 19.5rem;
+    min-block-size: 18.5rem;
     border-inline-end: 0;
     border-block-end: 1px solid rgba(174, 108, 192, 0.22);
+  }
+  .team-card-details {
+    padding: 1.15rem;
   }
   .team-spotlight-actions .btn {
     flex: 1 1 100%;
@@ -3611,7 +4087,7 @@ mark.catalog-highlight {
 
 @media (max-width: 520px) {
   .sectors-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4032,40 +4508,15 @@ dialog.syllabus-dialog::backdrop {
 }
 
 /* ==========================================================================
-   Responsive & Foldable Device Adaptation
-   (iPhone Duo, Samsung Galaxy Z Fold Cover & Unfolded, Z Flip, Surface Duo)
+   CTA Banner & Dialog Meta (Declared BEFORE Responsive Breakpoints!)
    ========================================================================== */
-
-@media (max-width: 980px) {
-  .hero-banner {
-    min-block-size: auto;
-    padding-block: calc(6.75rem + 1.5rem) 2.75rem;
-  }
-  .page-banner {
-    block-size: auto;
-    min-block-size: 21rem;
-    padding-block: calc(6.75rem + 1.5rem) 2.5rem;
-  }
-  .hero-grid,
-  .estimator-shell,
-  .cta-banner-shell,
-  .split-grid,
-  .contact-grid,
-  .page-banner-inner,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-  .filter-top-row {
-    grid-template-columns: 1fr;
-  }
-}
 
 .cta-banner-shell {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) auto;
   align-items: center;
   gap: 1.5rem;
-  padding: clamp(1.35rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -4090,40 +4541,231 @@ dialog.syllabus-dialog::backdrop {
   letter-spacing: 0.05em;
 }
 
-@media (max-width: 540px) {
-  .dialog-meta-grid {
-    grid-template-columns: 1fr;
+/* Prevent CSS Grid track blowout on narrow viewports */
+.hero-grid > *,
+.split-grid > *,
+.contact-grid > *,
+.page-banner-inner > *,
+.footer-grid > *,
+.cta-banner-shell > *,
+.form-card,
+.field,
+.service-card,
+.pdca-card,
+.catalog-category-block,
+.catalog-modern-card,
+.catalog-bento-card {
+  min-inline-size: 0;
+}
+
+select {
+  max-inline-size: 100%;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Responsive & Foldable Device Adaptation
+   (iPhone Duo, Honor Magic V6, Samsung Galaxy Z Fold Cover & Unfolded, Z Flip, Surface Duo)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero-banner {
+    min-block-size: auto;
+    padding-block: calc(7.75rem + env(safe-area-inset-top, 0px)) 2.5rem;
+  }
+  .page-banner {
+    block-size: auto;
+    min-block-size: 18.5rem;
+    padding-block: calc(7.75rem + env(safe-area-inset-top, 0px)) 2.25rem;
+  }
+  .page-banner-inner {
+    min-block-size: 0;
+    gap: 1.15rem;
+  }
+  .hero-grid,
+  .estimator-shell,
+  .cta-banner-shell,
+  .split-grid,
+  .contact-grid,
+  .page-banner-inner,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filter-top-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Convert horizontal slide-in reveals to vertical on mobile so elements never exceed viewport width */
+  .reveal-left,
+  .reveal-right {
+    transform: translateY(18px);
   }
 }
 
 @media (max-width: 640px) {
+  .container {
+    inline-size: min(
+      100% - max(1.5rem, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px) + 1rem),
+      var(--container-max)
+    );
+  }
+
+  /* Keep top utility bar to a crisp single row on phones so fixed header never covers banner text */
+  .utility-bar-inner {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    padding-block: 0.3rem;
+  }
+  .utility-left {
+    font-size: 0.68rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    flex: 1 1 auto;
+  }
+  .utility-left span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .utility-right {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 0.35rem;
+  }
+  .lang-btn {
+    padding: 0.18rem 0.48rem;
+    font-size: 0.7rem;
+  }
+  .theme-btn {
+    padding: 0.18rem 0.52rem;
+    font-size: 0.7rem;
+  }
+
+  .navbar-inner {
+    min-block-size: 3.65rem;
+    padding-block: 0.45rem;
+    gap: 0.65rem;
+  }
+  .brand-emblem-frame {
+    inline-size: 2.45rem;
+    block-size: 2.45rem;
+  }
+  .brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-banner {
+    padding-block: calc(7.4rem + env(safe-area-inset-top, 0px)) 2.15rem;
+  }
+  .page-banner {
+    min-block-size: auto;
+    padding-block: calc(7.4rem + env(safe-area-inset-top, 0px)) 1.85rem;
+  }
+  .page-banner h1 {
+    font-size: clamp(1.38rem, 5.4vw, 1.85rem);
+  }
+  .page-banner p {
+    font-size: 0.92rem;
+  }
+  .banner-emblem-card {
+    padding: 0.65rem 0.85rem;
+    gap: 0.65rem;
+  }
+  .banner-emblem-card img {
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+  }
+
+  /* Keep People ○ Processes ○ Progress on one crisp horizontal pill on all phones */
+  .hero-motto-bar {
+    flex-wrap: nowrap;
+    gap: 0.42rem;
+    padding: 0.44rem 0.82rem;
+  }
+  .motto-word {
+    font-size: clamp(0.76rem, 3.6vw, 0.96rem);
+  }
+  .motto-sep {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+  }
+
+  .section {
+    padding-block: 2.35rem;
+  }
+  .section-header {
+    margin-block-end: 1.5rem;
+  }
+  .pillar-card,
+  .service-card,
+  .pdca-card,
+  .form-card {
+    padding: 1.15rem;
+  }
+  .hero-selector-box {
+    padding: 1rem;
+  }
+
   .form-row-2,
-  .radio-group {
-    grid-template-columns: 1fr;
-  }
+  .radio-group,
   .services-grid,
-  .bulletin-grid {
-    grid-template-columns: 1fr;
-  }
+  .bulletin-grid,
   .hero-stat-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta-banner-shell .btn,
+  .hero-cta-row .btn {
+    inline-size: 100%;
+  }
+
+  .site-footer {
+    padding-block: 2.5rem max(1.75rem, env(safe-area-inset-bottom, 0px));
+  }
+  .footer-grid {
+    gap: 1.5rem;
+  }
+  .footer-brand-lockup-img {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
   }
 }
 
-/* Ultra-narrow cover displays (Samsung Z Fold folded ~280px–344px) */
+@media (max-width: 540px) {
+  .dialog-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialog-header,
+  .dialog-body,
+  .dialog-footer {
+    padding-inline: 1.05rem;
+  }
+  .dialog-footer .btn {
+    inline-size: 100%;
+  }
+}
+
+/* Ultra-narrow cover displays (Samsung Z Fold folded ~280px–359px) */
 @media (max-width: 360px) {
   .navbar-inner {
     gap: 0.5rem;
   }
   .brand-emblem-frame {
-    inline-size: 2.35rem;
-    block-size: 2.35rem;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
   }
   .brand-sub {
     display: none;
   }
+  .theme-btn-label {
+    display: none;
+  }
   .course-meta-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-cta-row .btn {
     inline-size: 100%;

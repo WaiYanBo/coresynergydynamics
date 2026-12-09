@@ -218,12 +218,12 @@ function initScrollReveals() {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
   );
 
   items.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (rect.top < window.innerHeight * 1.02) {
       el.classList.add('is-visible');
     } else {
       revealObserver.observe(el);
@@ -595,21 +595,20 @@ function getDurationRank(durationStr) {
 function getDurationVisual(durationStr) {
   const d = (durationStr || '').toLowerCase();
   if (d === '1 day') {
-    return { tierClass: 'dur-tier-1d', icon: '⚡', label: '1 Day' };
+    return { tierClass: 'dur-tier-1d', label: currentLang === 'ms' ? '1 Hari' : '1 Day' };
   }
   if (d === '2 days') {
-    return { tierClass: 'dur-tier-2d', icon: '⏱', label: '2 Days' };
+    return { tierClass: 'dur-tier-2d', label: currentLang === 'ms' ? '2 Hari' : '2 Days' };
   }
   if (d === '3 days') {
-    return { tierClass: 'dur-tier-3d', icon: '🔥', label: '3 Days' };
+    return { tierClass: 'dur-tier-3d', label: currentLang === 'ms' ? '3 Hari' : '3 Days' };
   }
   if (d === '6 days') {
-    return { tierClass: 'dur-tier-6d', icon: '★', label: '6 Days' };
+    return { tierClass: 'dur-tier-6d', label: currentLang === 'ms' ? '6 Hari' : '6 Days' };
   }
   return {
     tierClass: 'dur-tier-custom',
-    icon: '⚙',
-    label: currentLang === 'ms' ? 'Ikut Keperluan Organisasi' : 'Custom to Organization Needs'
+    label: currentLang === 'ms' ? 'Ikut Organisasi' : 'Custom'
   };
 }
 
@@ -726,7 +725,6 @@ function renderTrainingTracksDirectory(containerId) {
 
 function renderTrainingFilters() {
   const catWrap = document.getElementById('training-cat-pills');
-  const durPillsWrap = document.getElementById('training-duration-pills');
   const subcatRow = document.getElementById('training-subcat-row');
   const subcatWrap = document.getElementById('training-subcat-pills');
   const levelSelect = document.getElementById('training-level-select');
@@ -739,60 +737,32 @@ function renderTrainingFilters() {
 
   if (!catWrap) return;
 
-  // 1. Render 8-Card Interactive Category Bento Grid (All + 01..07)
-  const allCard = {
-    id: 'all',
-    code: 'ALL • 01–07',
-    numLabel: 'ALL',
-    title: t('training.bentoAllTitle'),
-    subtitle: t('training.bentoAllSub'),
-    count: 133,
-    subCount: 19,
-    durationSummary: currentLang === 'ms' ? '1–6 Hari & Ikut Organisasi' : '1–6 Days & Custom',
-    sharePct: 100
-  };
-
-  const bentoCards = [
-    allCard,
+  // 1. Clean 1-Row Category Tabs (All + 7 Categories)
+  const tabs = [
+    { id: 'all', label: currentLang === 'ms' ? 'Semua' : 'All', count: 133 },
     ...TRAINING_CATALOGUE_2026.map((cat) => ({
       id: cat.id,
-      code: `CAT 0${cat.num} • ${cat.code}`,
-      numLabel: `0${cat.num}`,
-      title: cat.shortTitle[currentLang],
-      subtitle: cat.tagline[currentLang],
-      count: cat.totalListings,
-      subCount: cat.subcategories.length,
-      durationSummary: cat.durationSummary[currentLang],
-      sharePct: Math.max(18, Math.round((cat.totalListings / 27) * 100))
+      label: cat.shortTitle[currentLang],
+      count: cat.totalListings
     }))
   ];
 
-  catWrap.innerHTML = bentoCards
-    .map((c) => {
-      const isActive = c.id === activeCategory;
+  catWrap.innerHTML = tabs
+    .map((tab) => {
+      const isActive = tab.id === activeCategory;
       return `
         <button type="button"
-                class="catalog-bento-card ${isActive ? 'is-active' : ''}"
-                data-cat="${c.id}"
-                aria-pressed="${isActive ? 'true' : 'false'}"
-                style="--cat-progress: ${c.sharePct}%;">
-          <div class="catalog-bento-card-top">
-            <span class="catalog-bento-icon">${getCategoryIconSvg(c.id)}</span>
-            <span class="catalog-bento-code">${c.code}</span>
-            <span class="catalog-bento-count">${c.count} ${t('training.listingsWord')}</span>
-          </div>
-          <strong class="catalog-bento-title">${c.title}</strong>
-          <span class="catalog-bento-sub">${c.subtitle}</span>
-          <div class="catalog-bento-footer">
-            <span class="catalog-bento-meta">${c.subCount} ${t('training.subtracksWord')} • ${c.durationSummary}</span>
-            <span class="catalog-bento-bar" aria-hidden="true"><span></span></span>
-          </div>
+                class="catalog-cat-tab ${isActive ? 'is-active' : ''}"
+                data-cat="${tab.id}"
+                aria-pressed="${isActive ? 'true' : 'false'}">
+          <span>${escapeHtml(tab.label)}</span>
+          <span class="catalog-tab-count">${tab.count}</span>
         </button>
       `;
     })
     .join('');
 
-  catWrap.querySelectorAll('.catalog-bento-card').forEach((btn) => {
+  catWrap.querySelectorAll('.catalog-cat-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextCat = btn.dataset.cat;
       if (nextCat === activeCategory) return;
@@ -803,115 +773,62 @@ function renderTrainingFilters() {
     });
   });
 
-  // 2. Render Interactive Duration Filter Pills with Live Counts
-  if (durPillsWrap) {
-    const scopeCats =
-      activeCategory === 'all'
-        ? TRAINING_CATALOGUE_2026
-        : TRAINING_CATALOGUE_2026.filter((c) => c.id === activeCategory);
-
-    const allScopeCourses = [];
-    for (const c of scopeCats) {
-      for (const s of c.subcategories) {
-        if (activeSubcategory !== 'all' && s.title.en !== activeSubcategory) continue;
-        allScopeCourses.push(...s.courses);
-      }
-    }
-
-    const durBuckets = [
-      { id: 'all', icon: '✦', label: t('training.levelAll') },
-      { id: '1-day', icon: '⚡', label: t('training.level1Day') },
-      { id: '2-days', icon: '⏱', label: t('training.level2Days') },
-      { id: '3-plus-days', icon: '🔥', label: t('training.level3PlusDays') },
-      { id: 'custom', icon: '⚙', label: t('training.levelCustom') }
-    ];
-
-    durPillsWrap.innerHTML = durBuckets
-      .map((b) => {
-        const cnt = allScopeCourses.filter((cr) => matchesDurationFilter(cr.duration, b.id)).length;
-        const isPressed = activeLevel === b.id;
-        return `
-          <button type="button"
-                  class="catalog-chip ${isPressed ? 'is-active' : ''}"
-                  data-dur="${b.id}"
-                  aria-pressed="${isPressed ? 'true' : 'false'}">
-            <span aria-hidden="true">${b.icon}</span>
-            <span>${b.label}</span>
-            <span class="catalog-chip-count">${cnt}</span>
-          </button>
-        `;
-      })
-      .join('');
-
-    durPillsWrap.querySelectorAll('[data-dur]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextDur = btn.dataset.dur;
-        activeLevel = nextDur;
-        if (levelSelect) levelSelect.value = nextDur;
-        renderTrainingFilters();
-        renderTrainingCatalog();
-      });
-    });
-  }
-
-  // 3. Render Dynamic Sub-Track Slicer Chips
+  // 2. Contextual Sub-Topics Row — ONLY shown when a specific category with >1 sub-topic is selected
   if (subcatWrap && subcatRow) {
-    const subcatOptions = [];
-    const targetCats =
-      activeCategory === 'all'
-        ? TRAINING_CATALOGUE_2026
-        : TRAINING_CATALOGUE_2026.filter((c) => c.id === activeCategory);
-
-    for (const cat of targetCats) {
-      for (const sub of cat.subcategories) {
-        const prefix = activeCategory === 'all' ? `${cat.code} • ` : '';
-        subcatOptions.push({
-          key: sub.title.en,
-          catId: cat.id,
-          label: `${prefix}${sub.title[currentLang]}`,
-          count: sub.courses.length
-        });
-      }
-    }
-
-    const totalInCat = subcatOptions.reduce((acc, s) => acc + s.count, 0);
-
-    subcatWrap.innerHTML = [
-      `
-        <button type="button"
-                class="catalog-subcat-chip ${activeSubcategory === 'all' ? 'is-active' : ''}"
-                data-subcat="all"
-                aria-pressed="${activeSubcategory === 'all' ? 'true' : 'false'}">
-          <span>${t('training.subcatAll')}</span>
-          <span class="catalog-chip-count">${totalInCat}</span>
-        </button>
-      `,
-      ...subcatOptions.map((s) => {
-        const isPressed = activeSubcategory === s.key;
-        return `
+    const selectedCat = TRAINING_CATALOGUE_2026.find((c) => c.id === activeCategory);
+    if (selectedCat && selectedCat.subcategories.length > 1) {
+      subcatRow.hidden = false;
+      subcatWrap.innerHTML = [
+        `
           <button type="button"
-                  class="catalog-subcat-chip ${isPressed ? 'is-active' : ''}"
-                  data-subcat="${escapeHtml(s.key)}"
-                  data-subcat-cat="${s.catId}"
-                  aria-pressed="${isPressed ? 'true' : 'false'}">
-            <span>${escapeHtml(s.label)}</span>
-            <span class="catalog-chip-count">${s.count}</span>
+                  class="catalog-subcat-pill ${activeSubcategory === 'all' ? 'is-active' : ''}"
+                  data-subcat="all"
+                  aria-pressed="${activeSubcategory === 'all' ? 'true' : 'false'}">
+            <span>${currentLang === 'ms' ? 'Semua Topik' : 'All Topics'}</span>
+            <span class="catalog-tab-count">${selectedCat.totalListings}</span>
           </button>
-        `;
-      })
-    ].join('');
+        `,
+        ...selectedCat.subcategories.map((sub) => {
+          const isPressed = activeSubcategory === sub.title.en;
+          return `
+            <button type="button"
+                    class="catalog-subcat-pill ${isPressed ? 'is-active' : ''}"
+                    data-subcat="${escapeHtml(sub.title.en)}"
+                    aria-pressed="${isPressed ? 'true' : 'false'}">
+              <span>${escapeHtml(sub.title[currentLang])}</span>
+              <span class="catalog-tab-count">${sub.courses.length}</span>
+            </button>
+          `;
+        })
+      ].join('');
 
-    subcatWrap.querySelectorAll('[data-subcat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextSub = btn.dataset.subcat;
-        activeSubcategory = nextSub === activeSubcategory && nextSub !== 'all' ? 'all' : nextSub;
+      subcatWrap.querySelectorAll('[data-subcat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSub = btn.dataset.subcat;
+          activeSubcategory = nextSub === activeSubcategory && nextSub !== 'all' ? 'all' : nextSub;
+          renderTrainingFilters();
+          renderTrainingCatalog();
+        });
+      });
+    } else {
+      subcatRow.hidden = true;
+      subcatWrap.innerHTML = '';
+    }
+  }
+
+  // 3. Bind Duration, Sort, View Mode, Search & Reset Controls
+  if (levelSelect) {
+    levelSelect.value = activeLevel;
+    if (!levelSelect.dataset.bound) {
+      levelSelect.dataset.bound = 'true';
+      levelSelect.addEventListener('change', (e) => {
+        activeLevel = e.target.value;
         renderTrainingFilters();
         renderTrainingCatalog();
       });
-    });
+    }
   }
 
-  // 4. Bind Sort, View Mode, Search & Reset Controls
   if (sortSelect) {
     sortSelect.value = activeSort;
     if (!sortSelect.dataset.bound) {
@@ -936,15 +853,6 @@ function renderTrainingFilters() {
       });
     }
   });
-
-  if (levelSelect && !levelSelect.dataset.bound) {
-    levelSelect.dataset.bound = 'true';
-    levelSelect.addEventListener('change', (e) => {
-      activeLevel = e.target.value;
-      renderTrainingFilters();
-      renderTrainingCatalog();
-    });
-  }
 
   if (searchInput && !searchInput.dataset.bound) {
     searchInput.dataset.bound = 'true';
@@ -1037,7 +945,6 @@ function renderCourseCardHtml(c, cat, sub, showCategoryTag = false) {
         </div>
         <div class="catalog-index-dur-col">
           <span class="catalog-dur-pill ${durVis.tierClass}">
-            <span aria-hidden="true">${durVis.icon}</span>
             <span>${durVis.label}</span>
           </span>
         </div>
@@ -1063,7 +970,6 @@ function renderCourseCardHtml(c, cat, sub, showCategoryTag = false) {
           ${vis.isSpecialistPlus ? `<span class="catalog-plus-badge">★ SPECIALIST +</span>` : ''}
         </div>
         <span class="catalog-dur-pill ${durVis.tierClass}">
-          <span aria-hidden="true">${durVis.icon}</span>
           <span>${durVis.label}</span>
         </span>
       </div>
@@ -1258,25 +1164,10 @@ function renderTrainingCatalog() {
           <div class="catalog-category-showcase-main">
             <div class="catalog-showcase-meta-row">
               <span class="catalog-showcase-icon">${getCategoryIconSvg(cat.id)}</span>
-              <span class="catalog-showcase-eyebrow">CATEGORY 0${cat.num} • ${cat.code} • PEOPLE.PROCESSES.PROGRESS.</span>
+              <span class="catalog-showcase-eyebrow">CATEGORY 0${cat.num} • PEOPLE.PROCESSES.PROGRESS.</span>
             </div>
             <h2 id="cat-heading-${cat.id}" class="catalog-category-title">${cat.title[currentLang]}</h2>
             <p class="catalog-category-tagline">${cat.tagline[currentLang]}</p>
-            <div class="catalog-showcase-subchips">
-              ${cat.subcategories
-                .map((s) => {
-                  const isSubActive = activeSubcategory === s.title.en;
-                  return `
-                    <button type="button"
-                            class="catalog-header-subchip ${isSubActive ? 'is-active' : ''}"
-                            data-jump-subcat="${escapeHtml(s.title.en)}">
-                      <span>${escapeHtml(s.title[currentLang])}</span>
-                      <span class="catalog-header-subchip-cnt">${s.courses.length}</span>
-                    </button>
-                  `;
-                })
-                .join('')}
-            </div>
           </div>
           <div class="catalog-category-badges">
             <div class="catalog-count-orb">
@@ -1287,7 +1178,7 @@ function renderTrainingCatalog() {
               <a href="contact.html?course=${encodeURIComponent(cat.title.en)}#corporate-enquiry-form" class="btn btn-primary btn-sm">
                 ${t('training.inquireCatBtn')} →
               </a>
-              <a href="bulletin.html?topic=${encodeURIComponent(cat.topicId)}#bulletin-updates" class="btn btn-ghost-light btn-sm">
+              <a href="bulletin.html?topic=${encodeURIComponent(cat.topicId)}&amp;category=${encodeURIComponent(cat.id)}#bulletin-updates" class="btn btn-ghost-light btn-sm">
                 ${t('training.bulletinBtn')}
               </a>
             </div>
@@ -1501,21 +1392,25 @@ function renderAboutTeam() {
   grid.innerHTML = orderedMembers
     .map((member) => {
       const isExpanded = selected?.id === member.id;
+      const isEditorialPhoto = member.photoLayout === 'editorial-photo';
+      const imgStyle = member.objectPosition ? `style="object-position: ${member.objectPosition};"` : '';
       return `
-        <article class="team-member-card ${isExpanded ? 'is-expanded' : ''}"
+        <article class="team-member-card ${isExpanded ? 'is-expanded' : ''} ${isEditorialPhoto ? 'is-photo-card' : ''} ${member.editorial ? 'is-editorial' : ''}"
                  style="view-transition-name: team-card-${member.id};">
           <div class="team-card-visual">
             <div class="team-card-meta" style="view-transition-name: team-meta-${member.id};">
-              <strong class="team-member-name">${member.name}</strong>
-              <span class="team-member-role">${member.role[currentLang]}</span>
+              ${isEditorialPhoto ? `<span class="team-exec-pill">${member.name}</span>` : ''}
+              <strong class="team-member-name">${isEditorialPhoto ? member.role[currentLang] : member.name}</strong>
+              ${isEditorialPhoto ? '' : `<span class="team-member-role">${member.role[currentLang]}</span>`}
             </div>
             <div class="team-portrait-stage" style="view-transition-name: team-photo-${member.id};">
               <img src="${member.image}"
                    alt="${member.name} — ${member.role[currentLang]}"
                    class="team-portrait-img"
+                   ${imgStyle}
                    loading="lazy"
-                   width="360"
-                   height="450">
+                   width="1024"
+                   height="682">
             </div>
           </div>
 
@@ -1835,7 +1730,7 @@ function findTopicDetails(topicId) {
 function renderBulletins() {
   const grid = document.getElementById('bulletin-cards-grid');
   const pillsWrap = document.getElementById('bulletin-filter-pills');
-  const catPillsWrap = document.getElementById('bulletin-cat-pills');
+  const catSelect = document.getElementById('bulletin-cat-select');
   const spotlightWrap = document.getElementById('bulletin-active-spotlight');
   const countEl = document.getElementById('bulletin-results-count');
 
@@ -1876,7 +1771,7 @@ function renderBulletins() {
           cat.id === activeBulletinCategory;
         return `
         <button type="button"
-                class="catalog-chip ${isActive ? 'is-active' : ''}"
+                class="catalog-cat-tab ${isActive ? 'is-active' : ''}"
                 data-bulletin-cat="${cat.id}"
                 aria-pressed="${isActive ? 'true' : 'false'}">
           <span>${cat.label}</span>
@@ -1896,30 +1791,25 @@ function renderBulletins() {
     });
   }
 
-  if (catPillsWrap) {
-    catPillsWrap.innerHTML = TRAINING_CATALOGUE_2026.map((cat) => {
-      const isActive = activeBulletinCatalogCat === cat.id;
-      return `
-        <button type="button"
-                class="catalog-subcat-chip ${isActive ? 'is-active' : ''}"
-                data-bulletin-catalog-cat="${cat.id}"
-                aria-pressed="${isActive ? 'true' : 'false'}">
-          <span>0${cat.num}. ${cat.shortTitle[currentLang]}</span>
-          <span class="catalog-chip-count">${cat.totalListings}</span>
-        </button>
-      `;
-    }).join('');
+  if (catSelect) {
+    catSelect.innerHTML = [
+      `<option value="">${currentLang === 'ms' ? 'Semua Kategori Latihan' : 'All Training Categories'}</option>`,
+      ...TRAINING_CATALOGUE_2026.map(
+        (cat) =>
+          `<option value="${cat.id}" ${activeBulletinCatalogCat === cat.id ? 'selected' : ''}>${cat.num}. ${escapeHtml(cat.shortTitle[currentLang])} (${cat.totalListings})</option>`
+      )
+    ].join('');
 
-    catPillsWrap.querySelectorAll('[data-bulletin-catalog-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.dataset.bulletinCatalogCat;
-        activeBulletinCatalogCat = activeBulletinCatalogCat === targetId ? '' : targetId;
+    if (!catSelect.dataset.bound) {
+      catSelect.dataset.bound = 'true';
+      catSelect.addEventListener('change', (e) => {
+        activeBulletinCatalogCat = e.target.value;
         activeBulletinTopic = '';
         activeBulletinCourse = '';
-        activeBulletinCategory = 'training';
+        activeBulletinCategory = activeBulletinCatalogCat ? 'training' : 'all';
         renderBulletins();
       });
-    });
+    }
   }
 
   const topicDetails = findTopicDetails(activeBulletinTopic);
@@ -2059,7 +1949,7 @@ function renderBulletins() {
   grid.innerHTML = displayList
     .map(
       (item) => `
-      <article class="service-card reveal-up">
+      <article class="service-card">
         <div class="course-card-top">
           <span class="badge">${item.categoryLabel[currentLang]}</span>
           <span class="pillar-code">${item.date[currentLang]}</span>

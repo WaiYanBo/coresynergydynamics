@@ -1632,6 +1632,8 @@ export const TEAM_MEMBERS = [
   {
     id: 'ceo',
     name: 'CEO',
+    photoLayout: 'editorial-photo',
+    objectPosition: '50% 18%',
     role: {
       en: 'Chief Executive Officer',
       ms: 'Ketua Pegawai Eksekutif'
@@ -1640,7 +1642,7 @@ export const TEAM_MEMBERS = [
       en: 'Executive Leadership • Corporate Strategy & ISO Governance',
       ms: 'Kepimpinan Eksekutif • Strategi Korporat & Tadbir Urus ISO'
     },
-    image: 'assets/CEO.webp',
+    image: 'assets/CEO.jpg',
     bio: {
       en: 'Leads COSYNERGY DYNAMICS SDN. BHD.’s strategic vision across ISO management system consultancy, business process digitalization, and nationwide corporate training programmes.',
       ms: 'Menerajui visi strategik COSYNERGY DYNAMICS SDN. BHD. merentasi perundingan sistem pengurusan ISO, pendigitalan proses perniagaan, dan program latihan korporat seluruh negara.'
@@ -1654,6 +1656,8 @@ export const TEAM_MEMBERS = [
   {
     id: 'cfo',
     name: 'CFO',
+    photoLayout: 'editorial-photo',
+    objectPosition: '54% 16%',
     role: {
       en: 'Chief Financial Officer',
       ms: 'Ketua Pegawai Kewangan'
@@ -1662,7 +1666,7 @@ export const TEAM_MEMBERS = [
       en: 'Corporate Finance • Risk Governance & Commercial Advisory',
       ms: 'Kewangan Korporat • Tadbir Urus Risiko & Penasihat Komersial'
     },
-    image: 'assets/CFO.webp',
+    image: 'assets/CFO.jpg',
     bio: {
       en: 'Oversees financial governance, enterprise risk management, commercial budgeting, and financial compliance training frameworks for corporate and public-sector clients.',
       ms: 'Menyelia tadbir urus kewangan, pengurusan risiko perusahaan, belanjawan komersial, dan rangka kerja latihan pematuhan kewangan untuk pelanggan korporat dan sektor awam.'
@@ -1676,6 +1680,8 @@ export const TEAM_MEMBERS = [
   {
     id: 'coo',
     name: 'COO',
+    photoLayout: 'editorial-photo',
+    objectPosition: '50% 16%',
     role: {
       en: 'Chief Operating Officer',
       ms: 'Ketua Pegawai Operasi'
@@ -1684,7 +1690,7 @@ export const TEAM_MEMBERS = [
       en: 'Operational Excellence • Process Digitalization & Quality Systems',
       ms: 'Kecemerlangan Operasi • Pendigitalan Proses & Sistem Kualiti'
     },
-    image: 'assets/COO.webp',
+    image: 'assets/COO.jpg',
     bio: {
       en: 'Directs end-to-end operational delivery, business process digitalization, PDCA implementation roadmaps, and quality management execution across client engagements.',
       ms: 'Mengarahkan penyampaian operasi menyeluruh, pendigitalan proses perniagaan, pelan pelaksanaan PDCA, dan pelaksanaan pengurusan kualiti merentasi projek pelanggan.'
@@ -1698,6 +1704,8 @@ export const TEAM_MEMBERS = [
   {
     id: 'cpo',
     name: 'CPO',
+    photoLayout: 'editorial-photo',
+    objectPosition: '50% 16%',
     role: {
       en: 'Chief People Officer',
       ms: 'Ketua Pegawai Modal Insan'
@@ -1706,7 +1714,7 @@ export const TEAM_MEMBERS = [
       en: 'Human Capital Strategy • HR Consultancy & Communication Mastery',
       ms: 'Strategi Modal Insan • Perundingan HR & Penguasaan Komunikasi'
     },
-    image: 'assets/CPO.webp',
+    image: 'assets/CPO.jpg',
     bio: {
       en: 'Spearheads HR management and customer service consultancy, leadership coaching, interpersonal communication skills, and personal effectiveness transformations.',
       ms: 'Menerajui perundingan pengurusan HR dan khidmat pelanggan, bimbingan kepimpinan, kemahiran komunikasi interpersonal, serta transformasi keberkesanan diri.'
@@ -1720,6 +1728,8 @@ export const TEAM_MEMBERS = [
   {
     id: 'bdm',
     name: 'BDM',
+    photoLayout: 'editorial-photo',
+    objectPosition: '50% 16%',
     role: {
       en: 'Business Development Manager',
       ms: 'Pengurus Pembangunan Perniagaan'
@@ -1728,7 +1738,7 @@ export const TEAM_MEMBERS = [
       en: 'Client Partnerships • HRD Corp Advisory & CSR University Collaborations',
       ms: 'Kerjasama Pelanggan • Penasihat HRD Corp & Kerjasama CSR Universiti'
     },
-    image: 'assets/BDM.jpg',
+    image: 'assets/BDM-office.jpg',
     bio: {
       en: 'Drives strategic corporate partnerships, tailored in-house training scoping, HRD Corp grant facilitation, and CSR workshops collaborating with universities across Malaysia.',
       ms: 'Memacu kerjasama korporat strategik, penyesuaian skop latihan dalaman, fasilitasi geran HRD Corp, serta bengkel CSR kerjasama dengan universiti di seluruh Malaysia.'
