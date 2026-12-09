@@ -1584,8 +1584,8 @@ export const BULLETINS = [
       ms: 'Pelancaran Perundingan Sistem Pengurusan ISO, Pengurusan HR & Strategi Penjenamaan Korporat'
     },
     summary: {
-      en: 'COSYNERGY DYNAMICS SDN. BHD. completed Phase 1–4 advisory blueprints covering ISO Management Systems, HR Management and Customer Service frameworks, and Corporate Branding and Business Strategy for Malaysian enterprises.',
-      ms: 'COSYNERGY DYNAMICS SDN. BHD. melengkapkan pelan perundingan Fasa 1–4 merangkumi Sistem Pengurusan ISO, Pengurusan HR dan Khidmat Pelanggan, serta Penjenamaan Korporat dan Strategi Perniagaan.'
+      en: 'CORESYNERGY DYNAMIC SDN. BHD. completed Phase 1–4 advisory blueprints covering ISO Management Systems, HR Management and Customer Service frameworks, and Corporate Branding and Business Strategy for Malaysian enterprises.',
+      ms: 'CORESYNERGY DYNAMIC SDN. BHD. melengkapkan pelan perundingan Fasa 1–4 merangkumi Sistem Pengurusan ISO, Pengurusan HR dan Khidmat Pelanggan, serta Penjenamaan Korporat dan Strategi Perniagaan.'
     },
     ctaText: { en: 'Inquire About Consultancy', ms: 'Mohon Sesi Perundingan' },
     ctaHref: 'contact.html?course=Consultancy+Services#corporate-enquiry-form'
@@ -1630,8 +1630,34 @@ export const BULLETINS = [
 
 export const TEAM_MEMBERS = [
   {
+    id: 'chairman',
+    badge: 'CHAIRMAN',
+    name: 'Raja Emel',
+    photoLayout: 'editorial-photo',
+    objectPosition: '50% 16%',
+    role: {
+      en: 'Chairman',
+      ms: 'Pengerusi'
+    },
+    credential: {
+      en: 'Board Governance • Corporate Direction & Strategic Stewardship',
+      ms: 'Tadbir Urus Lembaga • Hala Tuju Korporat & Kepimpinan Strategik'
+    },
+    image: 'assets/Chairman.jpg',
+    bio: {
+      en: 'Provides board-level stewardship, institutional governance, and strategic direction for CORESYNERGY DYNAMIC SDN. BHD. across regulated Malaysian enterprises, GLCs, and public-sector partnerships.',
+      ms: 'Menyediakan kepimpinan peringkat lembaga, tadbir urus institusi, dan hala tuju strategik bagi CORESYNERGY DYNAMIC SDN. BHD. merentasi perusahaan terkawal Malaysia, GLC dan kerjasama sektor awam.'
+    },
+    specialties: {
+      en: ['Board & Corporate Governance', 'Strategic Partnerships', 'Institutional Leadership'],
+      ms: ['Tadbir Urus Lembaga & Korporat', 'Kerjasama Strategik', 'Kepimpinan Institusi']
+    },
+    catalogLink: 'training.html?category=corporate-leadership'
+  },
+  {
     id: 'ceo',
-    name: 'CEO',
+    badge: 'CEO',
+    name: 'Mohd Jazli',
     photoLayout: 'editorial-photo',
     objectPosition: '50% 18%',
     role: {
@@ -1644,8 +1670,8 @@ export const TEAM_MEMBERS = [
     },
     image: 'assets/CEO.jpg',
     bio: {
-      en: 'Leads COSYNERGY DYNAMICS SDN. BHD.’s strategic vision across ISO management system consultancy, business process digitalization, and nationwide corporate training programmes.',
-      ms: 'Menerajui visi strategik COSYNERGY DYNAMICS SDN. BHD. merentasi perundingan sistem pengurusan ISO, pendigitalan proses perniagaan, dan program latihan korporat seluruh negara.'
+      en: 'Leads CORESYNERGY DYNAMIC SDN. BHD.’s executive strategy across ISO management system consultancy, business process digitalization, and nationwide corporate training programmes.',
+      ms: 'Menerajui strategi eksekutif CORESYNERGY DYNAMIC SDN. BHD. merentasi perundingan sistem pengurusan ISO, pendigitalan proses perniagaan, dan program latihan korporat seluruh negara.'
     },
     specialties: {
       en: ['Corporate Branding & Business Strategy', 'ISO Management Systems', 'Corporate Leadership'],
@@ -1655,7 +1681,8 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'cfo',
-    name: 'CFO',
+    badge: 'CFO',
+    name: 'Mohd Hafiz',
     photoLayout: 'editorial-photo',
     objectPosition: '54% 16%',
     role: {
@@ -1679,7 +1706,9 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'coo',
-    name: 'COO',
+    badge: 'COO',
+    name: 'Zaliza Noraniza',
+    fullName: 'Zaliza Noraniza / Zaliza Ibrahim',
     photoLayout: 'editorial-photo',
     objectPosition: '50% 16%',
     role: {
@@ -1687,10 +1716,10 @@ export const TEAM_MEMBERS = [
       ms: 'Ketua Pegawai Operasi'
     },
     credential: {
-      en: 'Operational Excellence • Process Digitalization & Quality Systems',
-      ms: 'Kecemerlangan Operasi • Pendigitalan Proses & Sistem Kualiti'
+      en: 'Operational Excellence • Process Digitalization & Quality Delivery',
+      ms: 'Kecemerlangan Operasi • Pendigitalan Proses & Penyampaian Kualiti'
     },
-    image: 'assets/COO.jpg',
+    image: 'assets/COO-Zaliza.jpg',
     bio: {
       en: 'Directs end-to-end operational delivery, business process digitalization, PDCA implementation roadmaps, and quality management execution across client engagements.',
       ms: 'Mengarahkan penyampaian operasi menyeluruh, pendigitalan proses perniagaan, pelan pelaksanaan PDCA, dan pelaksanaan pengurusan kualiti merentasi projek pelanggan.'
@@ -1703,7 +1732,8 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'cpo',
-    name: 'CPO',
+    badge: 'CPO',
+    name: 'Shazz Medley',
     photoLayout: 'editorial-photo',
     objectPosition: '50% 16%',
     role: {
@@ -1724,30 +1754,6 @@ export const TEAM_MEMBERS = [
       ms: ['Pengurusan HR & Khidmat Pelanggan', 'Kemahiran Komunikasi', 'Keberkesanan Diri']
     },
     catalogLink: 'training.html?category=personal-effectiveness'
-  },
-  {
-    id: 'bdm',
-    name: 'BDM',
-    photoLayout: 'editorial-photo',
-    objectPosition: '50% 16%',
-    role: {
-      en: 'Business Development Manager',
-      ms: 'Pengurus Pembangunan Perniagaan'
-    },
-    credential: {
-      en: 'Client Partnerships • HRD Corp Advisory & CSR University Collaborations',
-      ms: 'Kerjasama Pelanggan • Penasihat HRD Corp & Kerjasama CSR Universiti'
-    },
-    image: 'assets/BDM-office.jpg',
-    bio: {
-      en: 'Drives strategic corporate partnerships, tailored in-house training scoping, HRD Corp grant facilitation, and CSR workshops collaborating with universities across Malaysia.',
-      ms: 'Memacu kerjasama korporat strategik, penyesuaian skop latihan dalaman, fasilitasi geran HRD Corp, serta bengkel CSR kerjasama dengan universiti di seluruh Malaysia.'
-    },
-    specialties: {
-      en: ['Sales & Marketing', 'Customer Service Excellence', 'CSR University Workshops'],
-      ms: ['Jualan & Pemasaran', 'Kecemerlangan Khidmat Pelanggan', 'Bengkel CSR Universiti']
-    },
-    catalogLink: 'training.html?category=communication-skills'
   }
 ];
 
@@ -1758,8 +1764,8 @@ export const FAQS = [
       ms: 'Bagaimanakah peserta mengakses nota, slaid dan bahan latihan?'
     },
     a: {
-      en: 'No external LMS or student portal login is required. COSYNERGY DYNAMICS SDN. BHD. provides curated presentation slide decks, audit checklists, and practical workshop templates directly to every participant during the in-house training or corporate workshop.',
-      ms: 'Tiada log masuk LMS atau portal pelajar diperlukan. COSYNERGY DYNAMICS SDN. BHD. menyediakan slaid pembentangan tersusun, senarai semak audit, dan templat bengkel praktikal secara terus kepada setiap peserta semasa latihan dalaman atau bengkel korporat.'
+      en: 'No external LMS or student portal login is required. CORESYNERGY DYNAMIC SDN. BHD. provides curated presentation slide decks, audit checklists, and practical workshop templates directly to every participant during the in-house training or corporate workshop.',
+      ms: 'Tiada log masuk LMS atau portal pelajar diperlukan. CORESYNERGY DYNAMIC SDN. BHD. menyediakan slaid pembentangan tersusun, senarai semak audit, dan templat bengkel praktikal secara terus kepada setiap peserta semasa latihan dalaman atau bengkel korporat.'
     }
   },
   {

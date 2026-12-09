@@ -2,7 +2,7 @@
   "name": "core-synergy-web",
   "version": "1.0.0",
   "type": "module",
-  "description": "COSYNERGY DYNAMICS SDN. BHD. — Corporate ISO Standards, Consultancy, Digitalization & Training Services Website (Netlify-ready)",
+  "description": "CORESYNERGY DYNAMIC SDN. BHD. — Corporate ISO Standards, Consultancy, Digitalization & Training Services Website (Netlify-ready)",
   "private": true,
   "scripts": {
     "dev": "npx serve . -l 8080",

@@ -1394,18 +1394,19 @@ function renderAboutTeam() {
       const isExpanded = selected?.id === member.id;
       const isEditorialPhoto = member.photoLayout === 'editorial-photo';
       const imgStyle = member.objectPosition ? `style="object-position: ${member.objectPosition};"` : '';
+      const displayName = member.fullName || member.name;
       return `
         <article class="team-member-card ${isExpanded ? 'is-expanded' : ''} ${isEditorialPhoto ? 'is-photo-card' : ''} ${member.editorial ? 'is-editorial' : ''}"
                  style="view-transition-name: team-card-${member.id};">
           <div class="team-card-visual">
             <div class="team-card-meta" style="view-transition-name: team-meta-${member.id};">
-              ${isEditorialPhoto ? `<span class="team-exec-pill">${member.name}</span>` : ''}
-              <strong class="team-member-name">${isEditorialPhoto ? member.role[currentLang] : member.name}</strong>
-              ${isEditorialPhoto ? '' : `<span class="team-member-role">${member.role[currentLang]}</span>`}
+              ${member.badge ? `<span class="team-exec-pill">${member.badge}</span>` : ''}
+              <strong class="team-member-name">${member.name}</strong>
+              <span class="team-member-role">${member.role[currentLang]}</span>
             </div>
             <div class="team-portrait-stage" style="view-transition-name: team-photo-${member.id};">
               <img src="${member.image}"
-                   alt="${member.name} — ${member.role[currentLang]}"
+                   alt="${displayName} — ${member.role[currentLang]}"
                    class="team-portrait-img"
                    ${imgStyle}
                    loading="lazy"
@@ -1423,11 +1424,11 @@ function renderAboutTeam() {
                 <button type="button"
                         class="team-collapse-btn"
                         data-team-close="${member.id}"
-                        aria-label="Collapse ${member.name} profile">
+                        aria-label="Collapse ${displayName} profile">
                   ✕
                 </button>
               </div>
-              <h3 class="team-spotlight-name">${member.name}</h3>
+              <h3 class="team-spotlight-name">${displayName}</h3>
               <p class="team-spotlight-role-sub">${member.role[currentLang]}</p>
               <p class="team-spotlight-bio">${member.bio[currentLang]}</p>
               <div class="team-spotlight-tags">

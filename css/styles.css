@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSYNERGY DYNAMICS SDN. BHD. — Design System & Responsive Stylesheet
+   CORESYNERGY DYNAMIC SDN. BHD. — Design System & Responsive Stylesheet
    Brand Palette:
      Light Purple: #a25ab6
      Dark Purple:  #622b72
@@ -79,10 +79,10 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Typography */
+  /* Typography — Unified soft, rounded geometric Plus Jakarta Sans (matching banners) */
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Native UI Integration */
   accent-color: var(--accent-primary);
@@ -3002,11 +3002,17 @@ mark.catalog-highlight {
 }
 
 .pdca-step {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--accent-primary);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdca-card h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 /* ==========================================================================
@@ -3422,7 +3428,7 @@ mark.catalog-highlight {
 }
 
 /* ==========================================================================
-   About Us — "The minds behind COSYNERGY" Interactive Dark Purple & Dark Grey Stage
+   About Us — "The minds behind CORESYNERGY" Interactive Dark Purple & Dark Grey Stage
    ========================================================================== */
 
 .team-stage-shell {
@@ -3750,11 +3756,18 @@ mark.catalog-highlight {
 }
 
 .team-member-card.is-photo-card .team-member-name {
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.team-member-card.is-photo-card .team-member-role {
+  color: #e4dcee;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 :where(.team-member-card.is-photo-card).is-expanded {

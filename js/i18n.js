@@ -77,7 +77,7 @@ export const I18N = {
       estMatNew: 'Starting From Scratch (No Existing SOPs)',
       estMatPartial: 'Partial Policies / Legacy Documentation',
       estMatMature: 'Certified — Transition or Recertification',
-      estResultTitle: 'Recommended COSYNERGY Track',
+      estResultTitle: 'Recommended CORESYNERGY Track',
       estTimelineLabel: 'Estimated Roadmap',
       estCoursesLabel: 'Priority Training Modules',
       estCta: 'Fill Out Inquiry Form With This Scope'
@@ -173,12 +173,12 @@ export const I18N = {
     about: {
       bannerEyebrow: 'OUR INSTITUTION',
       bannerTitle: 'Where International Standards Meet Modern Technology Execution',
-      bannerDesc: 'COSYNERGY DYNAMICS SDN. BHD. empowers Malaysian and ASEAN enterprises to transform ISO frameworks, digitalization, and workforce training into measurable operational resilience.',
+      bannerDesc: 'CORESYNERGY DYNAMIC SDN. BHD. empowers Malaysian and ASEAN enterprises to transform ISO frameworks, digitalization, and workforce training into measurable operational resilience.',
       storyEyebrow: 'WHO WE ARE',
       storyTitle: 'Built for Stakeholders Who Demand Substance Over Checkboxes',
-      storyP1: 'Too many organizations treat ISO certification or technical governance as a paperwork exercise—resulting in bulky binders nobody reads and audit-day panic. COSYNERGY DYNAMICS SDN. BHD. was established to solve that exact disconnect.',
+      storyP1: 'Too many organizations treat ISO certification or technical governance as a paperwork exercise—resulting in bulky binders nobody reads and audit-day panic. CORESYNERGY DYNAMIC SDN. BHD. was established to solve that exact disconnect.',
       storyP2: 'By uniting Principal ISO Lead Auditors with active Cybersecurity, Cloud, Digitalization, and Enterprise Management practitioners, we deliver training and consultancy that works in the real boardroom, server room, and factory floor.',
-      ethosEyebrow: 'THE COSYNERGY ETHOS',
+      ethosEyebrow: 'THE CORESYNERGY ETHOS',
       ethosTitle: 'People. Processes. Progress.',
       ethos1Title: 'Technical Rigor & Trust',
       ethos1Desc: 'Every curriculum and consultancy blueprint is anchored in current ISO clauses, NACSA/BNM expectations, and real audit defensibility.',
@@ -188,7 +188,7 @@ export const I18N = {
       ethos3Desc: 'Our faculty includes certified Lead Auditors and CTO/CISO advisors who stay beside your team from classroom lab to external audit sign-off.',
       teamEyebrow: 'The team',
       teamTitleLine1: 'The minds',
-      teamTitleLine2: 'behind COSYNERGY',
+      teamTitleLine2: 'behind CORESYNERGY',
       teamDesc: 'A multidisciplinary team of strategists, ISO lead auditors, digitalization engineers, and corporate training specialists.',
       teamInspectHint: 'Click card to inspect credentials & tracks',
       teamCoursesCta: 'View Led Programmes',
@@ -237,7 +237,7 @@ export const I18N = {
       successMsg: 'Thank you. Your reference ID is {ref}. Our Principal Program Advisor will respond with your tailored proposal within 4 business hours.',
       newEnquiryBtn: 'Submit Another Enquiry',
       hqTitle: 'Kuala Lumpur Corporate Headquarters',
-      hqAddress: 'Level 18, Menara Cosynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia',
+      hqAddress: 'Level 18, Menara Coresynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia',
       telLabel: 'Telephone',
       emailShortLabel: 'Email',
       hoursLabel: 'Operating Hours',
@@ -257,11 +257,11 @@ export const I18N = {
       bookCourseBtn: 'Register / Request In-House Quote'
     },
     footer: {
-      desc: 'COSYNERGY DYNAMICS SDN. BHD. is a Malaysian consultancy, business process digitalization, and corporate training institution empowering compliant, high-performing enterprises.',
+      desc: 'CORESYNERGY DYNAMIC SDN. BHD. is a Malaysian consultancy, business process digitalization, and corporate training institution empowering compliant, high-performing enterprises.',
       quickLinks: 'Navigation',
       standardsTitle: 'Flagship Standards',
       contactTitle: 'Corporate Office',
-      rights: '© 2026 COSYNERGY DYNAMICS SDN. BHD. (201901034812). All rights reserved.',
+      rights: '© 2026 CORESYNERGY DYNAMIC SDN. BHD. (201901034812). All rights reserved.',
       netlifyReady: 'PEOPLE.PROCESSES.PROGRESS. • HRD Corp Registered Training Provider'
     }
   },
@@ -343,7 +343,7 @@ export const I18N = {
       estMatNew: 'Bermula Dari Awal (Tiada SOP Sedia Ada)',
       estMatPartial: 'Polisi Separa / Dokumentasi Lama',
       estMatMature: 'Sudah Bersijil — Peralihan atau Pembaharuan',
-      estResultTitle: 'Laluan Disyorkan COSYNERGY',
+      estResultTitle: 'Laluan Disyorkan CORESYNERGY',
       estTimelineLabel: 'Anggaran Pelan Fasa',
       estCoursesLabel: 'Modul Latihan Keutamaan',
       estCta: 'Isi Borang Pertanyaan Dengan Skop Ini'
@@ -439,12 +439,12 @@ export const I18N = {
     about: {
       bannerEyebrow: 'INSTITUSI KAMI',
       bannerTitle: 'Tempat Standard Antarabangsa Bertemu Pelaksanaan Teknologi Moden',
-      bannerDesc: 'COSYNERGY DYNAMICS SDN. BHD. memperkasa perusahaan Malaysia dan ASEAN menukar rangka kerja ISO, pendigitalan, dan latihan tenaga kerja menjadi daya tahan operasi yang terukur.',
+      bannerDesc: 'CORESYNERGY DYNAMIC SDN. BHD. memperkasa perusahaan Malaysia dan ASEAN menukar rangka kerja ISO, pendigitalan, dan latihan tenaga kerja menjadi daya tahan operasi yang terukur.',
       storyEyebrow: 'SIAPA KAMI',
       storyTitle: 'Dibina Untuk Pemegang Taruh Yang Mengutamakan Nilai Sebenar',
-      storyP1: 'Terlalu banyak organisasi menganggap pensijilan ISO atau tadbir urus teknikal sekadar kerja kertas—menghasilkan fail tebal yang tidak dibaca dan panik pada hari audit. COSYNERGY DYNAMICS SDN. BHD. ditubuhkan untuk menyelesaikan jurang tersebut.',
+      storyP1: 'Terlalu banyak organisasi menganggap pensijilan ISO atau tadbir urus teknikal sekadar kerja kertas—menghasilkan fail tebal yang tidak dibaca dan panik pada hari audit. CORESYNERGY DYNAMIC SDN. BHD. ditubuhkan untuk menyelesaikan jurang tersebut.',
       storyP2: 'Dengan menggabungkan Juruaudit Utama ISO bersama pengamal aktif Keselamatan Siber, Awan, Pendigitalan dan Pengurusan Perusahaan, kami menyampaikan latihan dan perundingan yang berfungsi di bilik lembaga, bilik pelayan dan operasi kilang.',
-      ethosEyebrow: 'ETOS COSYNERGY',
+      ethosEyebrow: 'ETOS CORESYNERGY',
       ethosTitle: 'People. Processes. Progress.',
       ethos1Title: 'Ketelitian Teknikal & Kepercayaan',
       ethos1Desc: 'Setiap kurikulum dan pelan perundingan berteraskan klausa ISO terkini, jangkaan NACSA/BNM, dan kebolehan bertahan semasa audit.',
@@ -454,7 +454,7 @@ export const I18N = {
       ethos3Desc: 'Tenaga pengajar kami terdiri daripada Juruaudit Utama bertauliah dan penasihat CTO/CISO yang membimbing dari kelas hingga hari audit luaran.',
       teamEyebrow: 'Pasukan kami',
       teamTitleLine1: 'Barisan peneraju',
-      teamTitleLine2: 'di sebalik COSYNERGY',
+      teamTitleLine2: 'di sebalik CORESYNERGY',
       teamDesc: 'Pasukan pelbagai disiplin yang terdiri daripada perancang strategi, juruaudit utama ISO, jurutera pendigitalan, dan pakar latihan korporat.',
       teamInspectHint: 'Klik kad untuk melihat kelayakan & bidang kepakaran',
       teamCoursesCta: 'Lihat Program Berkaitan',
@@ -503,7 +503,7 @@ export const I18N = {
       successMsg: 'Terima kasih. Nombor rujukan anda ialah {ref}. Penasihat Program Utama kami akan membalas bersama proposal khusus dalam tempoh 4 jam bekerja.',
       newEnquiryBtn: 'Hantar Pertanyaan Lain',
       hqTitle: 'Ibu Pejabat Korporat Kuala Lumpur',
-      hqAddress: 'Aras 18, Menara Cosynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia',
+      hqAddress: 'Aras 18, Menara Coresynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia',
       telLabel: 'Telefon',
       emailShortLabel: 'E-mel',
       hoursLabel: 'Waktu Operasi',
@@ -523,11 +523,11 @@ export const I18N = {
       bookCourseBtn: 'Daftar / Mohon Sebut Harga Dalaman'
     },
     footer: {
-      desc: 'COSYNERGY DYNAMICS SDN. BHD. ialah institusi perundingan, pendigitalan proses perniagaan dan latihan korporat Malaysia yang memperkasa organisasi berprestasi tinggi.',
+      desc: 'CORESYNERGY DYNAMIC SDN. BHD. ialah institusi perundingan, pendigitalan proses perniagaan dan latihan korporat Malaysia yang memperkasa organisasi berprestasi tinggi.',
       quickLinks: 'Navigasi',
       standardsTitle: 'Standard Utama',
       contactTitle: 'Pejabat Korporat',
-      rights: '© 2026 COSYNERGY DYNAMICS SDN. BHD. (201901034812). Hak cipta terpelihara.',
+      rights: '© 2026 CORESYNERGY DYNAMIC SDN. BHD. (201901034812). Hak cipta terpelihara.',
       netlifyReady: 'PEOPLE.PROCESSES.PROGRESS. • Penyedia Latihan Berdaftar HRD Corp'
     }
   }
